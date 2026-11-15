@@ -219,11 +219,20 @@ agent; merges on GitHub show as Isaac Agyapong.
 |---|---|---|---|---|
 | 7 Nov | Flag sentences now describe only the uploaded receipts and statements (no "money is missing", no "never reached the bank"). Overview says "N items to review" and the same breakdown as Flags. Placeholders use a contrast-passing token; School examples say "e.g.". Capture: rotate and zoom the photo, stack or sit beside the rows without a 720px table on a phone, DD/MM/YYYY hint. Cookie banner stays visible; the page column ends above it, and on a phone the chat panel is a bottom sheet so Capture stays usable at 390px. Screenshots in `docs/screenshots/`. README, STATUS, DEPLOY, and the agent guides match what is actually built. Students and reminder drafts remain unbuilt. Matching rules and `seed/answer-key.json` unchanged | The copy asserted conclusions the uploads do not support, and the docs still described the scaffold | `app/lib/explain-flag.ts`, `app/routes/{dashboard,flags,capture,school}.tsx`, `app/global.css`, `README.md`, `docs/STATUS.md`, `docs/DEPLOY.md`, `AGENTS.md`, `DESIGN.md`, `DEVELOPING.md` | `ec5adf7` |
 
-### Phase 14 — Who still owes (Sat 7 Nov)
+### Phase 14 — Who still owes (Sun 8 Nov)
 
 | Date | What changed | Why | Key files | Commit |
 |---|---|---|---|---|
-| 7 Nov | Owing (`/owing`) lists who still owes: name, class, fee, paid, balance, flagged receipts, class subtotals, grand total equal to the summary. Linked from Overview, To review, and the sidebar (`list-owing`; one student's receipts via `list-receipts`). To review gains a Decided section for human decisions, and Reopen puts a real-problem flag back in the queue. Capture stops spinning after 45s with no rows and offers the same typed flow. End state stays 12 students owing GHS 5,000.00. No new matching, no reminders | The headline named a total with nowhere to see who it was, and a kept problem could not come back into the queue | `actions/list-owing.ts`, `actions/reopen-flag.ts`, `actions/list-receipts.ts`, `app/routes/owing.tsx`, `app/routes/flags.tsx`, `app/routes/capture.tsx` | (this commit) |
+| 8 Nov 08:30 | Owing (`/owing`) lists who still owes: name, class, fee, paid, balance, flagged receipts, class subtotals, grand total equal to the summary. Linked from Overview, To review, and the sidebar (`list-owing`; one student's receipts via `list-receipts`). To review gains a Decided section for human decisions, and Reopen puts a real-problem flag back in the queue. Capture stops spinning after 45s with no rows and offers the same typed flow. End state stays 12 students owing GHS 5,000.00. No new matching, no reminders | The headline named a total with nowhere to see who it was, and a kept problem could not come back into the queue | `actions/list-owing.ts`, `actions/reopen-flag.ts`, `actions/list-receipts.ts`, `app/routes/owing.tsx`, `app/routes/flags.tsx`, `app/routes/capture.tsx` | `97a24be` |
+| 8 Nov 08:56 | Owing calls an open flagged receipt "under review" until the bursar keeps it as a problem; `list-owing` and the Owing screen follow that wording | Commit message: an open flag is not yet a decision | `actions/list-owing.ts`, `app/routes/owing.tsx`, `tests/demo-states.test.ts` | `61cb998` |
+| 8 Nov 10:10 | Overview says "Check done · N to review" instead of "Every receipt checked" while flags are still open | Commit message: the old line read as if nothing was left to do | `app/routes/dashboard.tsx` | `4e02a3e` |
+
+### Phase 15 — Submitted (Sun 8 Nov)
+
+| Date | What changed | Why | Key files | Commit |
+|---|---|---|---|---|
+| 8 Nov ~14:13 Accra | **Submitted** to the Builder.io Agent-Native Hackathon. The submitted code is `scaffold-app` at `4e02a3e`; that branch also runs the live app at https://feedesk-gh.netlify.app on Neon Postgres. Photo reads on the live site work with `A2A_SECRET` set in Netlify. Working at submission: importing receipts and MoMo/bank statements, the matching check (with and without AI), To review with its fixes, photo capture, Owing, and the demo reset (`pnpm demo:load`). Reported by Kwame; not re-verified in this update | Hackathon deadline | — | — |
+| 15 Nov | History brought up to date after submission, on branch `post-submission` so `scaffold-app` stays as submitted | Phase 14 still said "(this commit)"; two commits and the submission had no entries | `docs/PROJECT_HISTORY.md` | (this commit) |
 
 ---
 
@@ -269,7 +278,7 @@ agent; merges on GitHub show as Isaac Agyapong.
 **Not built yet (from the plan)**
 - No terms in the data: fees, balances and receipts are all for one term (the term on the School page is a label only).
 - **Reminder drafts** (`draft-reminders`). Who still owes is on Owing (fee, paid, balance, flagged receipts). There is no separate page of every student.
-- Judges can't sign up to the live site (invite-only); the Clips video is the public demo.
+- Judges can't sign up to the live site (invite-only); the submitted Clips video is the public demo.
 
 **UX found confusing in testing**
 - The design critique was self-scored (`docs/design/CRITIQUE.md`), not done by an independent critic; contrast was checked by eye, not measured.
@@ -282,6 +291,8 @@ agent; merges on GitHub show as Isaac Agyapong.
   no longer linked). The template logo is replaced by the FeeDesk wordmark.
 
 **Shortcuts and risks**
+- Leaving the Capture screen while the agent is reading a photo loses that batch. Known at submission; planned for after the hackathon; not fixed.
+- Not checked: whether the live site shows the Overview wording from `4e02a3e` ("Check done · N to review").
 - Two people running a check at the very same moment could both record the same match: decisions are made on a snapshot read before the write transaction (no row locks). Fine for one bursar; not for many concurrent users.
 - The framework's cookie-consent banner still shows for visitors in consent regions. It is not hidden. The page column ends above it (measured 7 Nov: review actions at 1280px, and Type the rows at 390px, sit fully above the banner). On a phone the chat panel is a bottom sheet and Capture's date hint sits above that sheet.
 - The database (Frankfurt) and Netlify's functions are in different regions; every page pays the round trips. A database next to the functions would make every page faster.
@@ -316,4 +327,4 @@ agent; merges on GitHub show as Isaac Agyapong.
 
 ## 6. Last updated
 
-**7 Nov 2026**. Covers every commit up to **`ec5adf7`** ("Keep review copy inside the uploaded records and document what is actually built"), plus the uncommitted Owing, Decided, and reopen work in Phase 14.
+**15 Nov 2026**. Covers every commit up to **`4e02a3e`** ("Say the check is done while items are still open to review"), the submission on 8 Nov, and this post-submission history update on branch `post-submission`.
